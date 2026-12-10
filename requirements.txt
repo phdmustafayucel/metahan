@@ -1,0 +1,8 @@
+numpy
+shapely>=2.1
+gdstk
+pywebview>=5
+pyinstaller>=6
+# optional, for RCWA simulations on an NVIDIA graphics card: PyTorch with CUDA. No need to
+# install it here: Meta HAN downloads the pinned version (gpupack.json) into ~/.gpfgen/gpu
+# from its Settings, or the Windows installer does.

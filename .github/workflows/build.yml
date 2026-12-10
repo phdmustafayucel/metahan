@@ -1,0 +1,69 @@
+# Builds MetaHAN for Windows, macOS and Linux on every pushed tag (v1.0.0, ...)
+# or by hand from the Actions tab. The programs are attached to the run
+# ("Artifacts") and, for a tag, to a GitHub Release.
+name: build
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            out: dist/MetaHAN.exe
+            asset: MetaHAN-windows.exe
+          - os: macos-latest
+            out: dist/MetaHAN-mac.zip
+            asset: MetaHAN-mac.zip
+          - os: ubuntu-22.04
+            out: dist/MetaHAN
+            asset: MetaHAN-linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"          # the GPU module (gpupack.json) is pinned for Python 3.13
+      - name: Linux libraries for the window
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgirepository1.0-dev gir1.2-webkit2-4.1 libcairo2-dev && pip install pygobject
+      - name: macOS bridge
+        if: runner.os == 'macOS'
+        run: pip install pyobjc
+      - run: pip install -r requirements.txt
+      - run: python -m PyInstaller --noconfirm --clean metahan.spec
+      - name: Installer (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          python -m PyInstaller --noconfirm metahan_setup.spec
+          copy dist\MetaHAN_Setup.exe dist\MetaHAN-windows-setup.exe
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'Windows'
+        with:
+          name: MetaHAN-windows-setup.exe
+          path: dist/MetaHAN-windows-setup.exe
+      - name: Release (installer)
+        if: runner.os == 'Windows' && startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/MetaHAN-windows-setup.exe
+      - name: Zip the app (macOS)
+        if: runner.os == 'macOS'
+        run: cd dist && ditto -c -k --keepParent MetaHAN.app MetaHAN-mac.zip
+      - name: Rename
+        shell: bash
+        run: cp "${{ matrix.out }}" "dist/${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/${{ matrix.asset }}

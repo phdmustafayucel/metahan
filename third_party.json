@@ -1,0 +1,137 @@
+{
+ "components": [
+  {
+   "name": "Python",
+   "version": "3.13.1",
+   "role": "interpréteur et bibliothèque standard ; inclut OpenSSL, libffi, SQLite, bzip2, xz, zlib",
+   "license": "PSF-2.0 (et licences incluses)",
+   "url": "https://www.python.org"
+  },
+  {
+   "name": "NumPy",
+   "version": "2.5.5",
+   "role": "calcul numérique ; inclut OpenBLAS, LAPACK et le runtime GCC",
+   "license": "BSD-3-Clause (et licences incluses)",
+   "url": "https://numpy.org"
+  },
+  {
+   "name": "Shapely",
+   "version": "2.2.0",
+   "role": "géométrie des polygones ; inclut GEOS (LGPL 2.1)",
+   "license": "BSD-3-Clause ; GEOS : LGPL-2.1",
+   "url": "https://github.com/shapely/shapely"
+  },
+  {
+   "name": "gdstk",
+   "version": "1.0.2",
+   "role": "lecture et écriture des fichiers GDSII",
+   "license": "BSL-1.0",
+   "url": "https://github.com/heitzmann/gdstk"
+  },
+  {
+   "name": "pywebview",
+   "version": "6.2.1",
+   "role": "fenêtre de l'application",
+   "license": "BSD-3-Clause",
+   "url": "https://pywebview.flowrl.com/"
+  },
+  {
+   "name": "Bottle",
+   "version": "0.13.5",
+   "role": "utilisé par pywebview",
+   "license": "MIT",
+   "url": "http://bottlepy.org/"
+  },
+  {
+   "name": "proxy_tools",
+   "version": "0.1.0",
+   "role": "utilisé par pywebview",
+   "license": "MIT",
+   "url": "http://github.com/jtushman/proxy_tools"
+  },
+  {
+   "name": "Python.NET",
+   "version": "3.2.1",
+   "role": "utilisé par pywebview sous Windows",
+   "license": "MIT",
+   "url": "https://pythonnet.github.io/"
+  },
+  {
+   "name": "clr-loader",
+   "version": "0.3.1",
+   "role": "utilisé par Python.NET",
+   "license": "MIT",
+   "url": "https://github.com/pythonnet/clr-loader"
+  },
+  {
+   "name": "cffi",
+   "version": "2.1.1",
+   "role": "utilisé par clr-loader",
+   "license": "MIT-0",
+   "url": "https://github.com/python-cffi/cffi"
+  },
+  {
+   "name": "pycparser",
+   "version": "3.12",
+   "role": "utilisé par cffi",
+   "license": "BSD-3-Clause",
+   "url": "https://github.com/eliben/pycparser"
+  },
+  {
+   "name": "typing_extensions",
+   "version": "4.16.0",
+   "role": "utilisé par pywebview",
+   "license": "PSF-2.0",
+   "url": "https://github.com/python/typing_extensions"
+  },
+  {
+   "name": "packaging",
+   "version": "26.4",
+   "role": "utilisé par pywebview",
+   "license": "Apache-2.0 ou BSD-2-Clause",
+   "url": "https://github.com/pypa/packaging"
+  },
+  {
+   "name": "setuptools",
+   "version": "84.2.1",
+   "role": "utilisé par pywebview",
+   "license": "MIT",
+   "url": "https://github.com/pypa/setuptools"
+  },
+  {
+   "name": "PyInstaller (programme de démarrage)",
+   "version": "6.22.3",
+   "role": "assemble MetaHAN.exe",
+   "license": "GPL-2.0-or-later avec exception pour les programmes distribués, y compris commerciaux",
+   "url": "https://pyinstaller.org"
+  },
+  {
+   "name": "Microsoft WebView2 SDK",
+   "version": "1.0.3856.49",
+   "role": "affichage de l'interface (fournis avec pywebview)",
+   "license": "BSD (Microsoft) ; avis de tiers inclus",
+   "url": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3856.49"
+  },
+  {
+   "name": "Microsoft Visual C++ Runtime",
+   "version": "14",
+   "role": "bibliothèques système de Windows",
+   "license": "Microsoft Distributable Code (redistribution autorisée)",
+   "url": "https://learn.microsoft.com/cpp/windows/redistributing-visual-cpp-files"
+  }
+ ],
+ "gpu": [
+  {
+   "name": "PyTorch",
+   "role": "calcul sur carte graphique, téléchargé depuis pytorch.org si vous le choisissez",
+   "license": "BSD-3-Clause",
+   "url": "https://github.com/pytorch/pytorch/blob/main/LICENSE"
+  },
+  {
+   "name": "NVIDIA CUDA (bibliothèques)",
+   "role": "téléchargées avec PyTorch",
+   "license": "NVIDIA Software License Agreement",
+   "url": "https://docs.nvidia.com/cuda/eula/"
+  }
+ ]
+}

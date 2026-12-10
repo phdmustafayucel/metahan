@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meta HAN</title>
+<style>
+:root{
+  --firuze:#14958F; --firuze-2:#3CC8BA; --firuze-pale:#E2F3F0; --lacivert:#13264F; --mercan:#C23B2A; --altin:#D4A63C;
+  --porselen:#F6F7F3; --kart:#FFFFFF; --cizgi:#DCE2DE; --ink:#16213A; --ink-2:#55607A;
+  --ui:"Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif;
+  --cond:"Segoe UI Variable Display","Bahnschrift","Arial Narrow",var(--ui);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:14px/1.45 var(--ui);color:var(--ink);background:var(--porselen);user-select:none}
+header{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--lacivert);color:#fff}
+header svg{width:46px;height:46px;flex:none}
+header b{font:700 21px/1 var(--cond);letter-spacing:.16em}
+header small{display:block;color:var(--firuze-2);font-size:11.5px;letter-spacing:.06em;margin-top:5px}
+header .sp{flex:1}
+.lang{display:flex;gap:4px}
+.lang button{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:8px;padding:4px 9px;font:600 12px var(--ui);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--firuze);border-color:var(--firuze)}
+main{padding:18px 24px 0;height:calc(100% - 78px - 66px);overflow:auto}
+h1{font:700 19px/1.2 var(--ui);margin:0 0 4px}
+h2{font:700 12px/1 var(--ui);text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin:18px 0 8px}
+p{margin:4px 0}
+.muted{color:var(--ink-2);font-size:12.5px}
+.bad{color:var(--mercan);font-weight:600}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;border:1px solid var(--cizgi);border-radius:9px;padding:8px 10px;font:13px var(--ui);background:var(--kart);color:var(--ink)}
+button{font:600 13px var(--ui);border-radius:9px;border:1px solid var(--cizgi);background:var(--kart);color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--firuze)}
+button.primary{background:var(--firuze);border-color:var(--firuze);color:#fff}
+button.primary:hover:not(:disabled){background:#0f7f7a}
+button:disabled{opacity:.45;cursor:default}
+.choice{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--cizgi);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--kart);cursor:pointer}
+.choice:hover{border-color:var(--firuze-2)}
+.choice:has(input:checked){border-color:var(--firuze);background:var(--firuze-pale)}
+.choice.off{opacity:.55;cursor:default}
+.choice input{margin-top:3px;accent-color:var(--firuze)}
+.choice b{display:block}
+.choice .card{margin-top:6px;font-size:12.5px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px;cursor:pointer}
+.chk input{accent-color:var(--firuze)}
+footer{position:fixed;left:0;right:0;bottom:0;height:66px;display:flex;align-items:center;gap:10px;padding:0 24px;border-top:1px solid var(--cizgi);background:var(--kart)}
+footer .sp{flex:1}
+.steps{list-style:none;padding:0;margin:14px 0 0}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--cizgi)}
+.steps li:last-child{border:0}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--cizgi);display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-top:1px}
+li.run .dot{border-color:var(--firuze);border-top-color:transparent;animation:spin 1s linear infinite}
+li.ok .dot{background:var(--firuze);border-color:var(--firuze)}
+li.skip .dot{background:var(--altin);border-color:var(--altin)}
+li.err .dot{background:var(--mercan);border-color:var(--mercan)}
+li.ok .dot::after{content:"✓"}
+li.skip .dot::after{content:"–"}
+li.err .dot::after{content:"!"}
+li .txt{flex:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prog{height:8px;border-radius:5px;background:var(--cizgi);overflow:hidden;margin-top:8px}
+.prog i{display:block;height:100%;width:0;background:var(--firuze);transition:width .3s}
+.hide{display:none!important}
+.big{font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-linejoin="round">
+    <rect x="11" y="11" width="26" height="26" stroke="#0B1526" stroke-width="6"/><rect x="11" y="11" width="26" height="26" stroke="#D4A63C" stroke-width="2.6"/>
+    <rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)" stroke="#0B1526" stroke-width="6"/><rect x="11" y="11" width="26" height="26" transform="rotate(45 24 24)" stroke="#D4A63C" stroke-width="2.6"/></g>
+    <circle cx="24" cy="24" r="5.2" fill="#3CC8BA"/><circle cx="24" cy="24" r="2" fill="#13264F"/></svg>
+  <div><b>Meta HAN</b><small>Hybrid Arrays for Nanophotonics</small></div>
+  <div class="sp"></div>
+  <div class="lang"><button data-l="en">English</button><button data-l="fr">Français</button></div>
+</header>
+
+<main id="p1">
+  <h1 data-t="title"></h1>
+  <p class="muted" data-t="intro"></p>
+  <h2 data-t="where"></h2>
+  <div class="row"><input type="text" id="folder" spellcheck="false"><button id="browse" data-t="browse"></button></div>
+  <h2 data-t="how"></h2>
+  <label class="choice" id="c-cpu"><input type="radio" name="dev" value="cpu"><div><b data-t="cpu"></b><span class="muted" data-t="cpu-sub"></span></div></label>
+  <label class="choice" id="c-gpu"><input type="radio" name="dev" value="gpu"><div><b data-t="gpu"></b><span class="muted" id="gpu-sub"></span><div class="card" id="gpu-card"></div></div></label>
+  <label class="chk"><input type="checkbox" id="desktop" checked><span data-t="desktop"></span></label>
+</main>
+
+<main id="p2" class="hide">
+  <h1 data-t="installing"></h1>
+  <ul class="steps">
+    <li id="s-copy"><span class="dot"></span><div class="txt" data-t="s-copy"></div></li>
+    <li id="s-links"><span class="dot"></span><div class="txt" data-t="s-links"></div></li>
+    <li id="s-gpu"><span class="dot"></span><div class="txt"><span data-t="s-gpu"></span><div class="muted" id="gpu-line"></div><div class="prog hide" id="gpu-prog"><i></i></div></div></li>
+    <li id="s-check"><span class="dot"></span><div class="txt"><span data-t="s-check"></span><div class="muted" id="check-line"></div></div></li>
+  </ul>
+  <p class="bad" id="err"></p>
+</main>
+
+<main id="p3" class="hide">
+  <h1 data-t="done"></h1>
+  <p class="big" id="done-gpu"></p>
+  <p class="muted" data-t="done-sub"></p>
+</main>
+
+<footer>
+  <span class="muted" id="foot"></span><div class="sp"></div>
+  <button id="b-skip" class="hide" data-t="skip"></button>
+  <button id="b-close" class="hide" data-t="close"></button>
+  <button id="b-go" class="primary" data-t="install" disabled></button>
+  <button id="b-launch" class="primary hide" data-t="launch"></button>
+</footer>
+
+<script>
+"use strict";
+const T={
+  "title":["Installer Meta HAN","Install Meta HAN"],
+  "title-up":["Mettre à jour Meta HAN","Update Meta HAN"],
+  "intro":["Conception de métasurfaces, export GDS et GPF, simulations RCWA. L'installation est faite pour votre compte seulement : aucun droit d'administrateur n'est demandé.",
+           "Metasurface design, GDS and GPF export, RCWA simulations. Installed for your account only: no administrator rights are needed."],
+  "where":["Dossier d'installation","Install folder"],
+  "browse":["Parcourir…","Browse…"],
+  "how":["Calcul des simulations","Simulation computing"],
+  "cpu":["Processeur seulement","Processor only"],
+  "cpu-sub":["Rien de plus à télécharger. Suffisant pour la plupart des cellules et des balayages.","Nothing more to download. Enough for most cells and sweeps."],
+  "gpu":["Processeur + carte graphique NVIDIA","Processor + NVIDIA graphics card"],
+  "gpu-sub":["Télécharge le module GPU (PyTorch avec CUDA, {d} Go, environ {k} Go sur le disque) : les grandes cellules et les longs balayages vont beaucoup plus vite. Rien d'autre à installer, le pilote NVIDIA suffit.",
+             "Downloads the GPU module (PyTorch with CUDA, {d} GB, about {k} GB on disk): large cells and long sweeps run much faster. Nothing else to install: the NVIDIA driver is enough."],
+  "gpu-have":["Le module GPU est déjà installé : rien à télécharger.","The GPU module is already installed: nothing to download."],
+  "card":["Carte détectée : {n} ({m} Go), pilote {v}","Card found: {n} ({m} GB), driver {v}"],
+  "nocard":["Aucune carte NVIDIA détectée sur cet ordinateur.","No NVIDIA card found on this computer."],
+  "olddrv":["Pilote NVIDIA {v} trop ancien : la version {r} au moins est nécessaire. Mettez-le à jour (nvidia.com/drivers), puis relancez l'installation.",
+            "NVIDIA driver {v} is too old: version {r} or later is needed. Update it (nvidia.com/drivers), then run the installer again."],
+  "nospace":["Espace disque insuffisant pour le module GPU : {f} Go libres.","Not enough disk space for the GPU module: {f} GB free."],
+  "desktop":["Créer un raccourci sur le bureau","Create a desktop shortcut"],
+  "choose":["Choisissez le calcul des simulations.","Choose how simulations are computed."],
+  "later":["Vous pourrez changer ce choix dans les Réglages de Meta HAN.","You can change this later in Meta HAN's Settings."],
+  "install":["Installer","Install"],
+  "update":["Mettre à jour","Update"],
+  "installing":["Installation…","Installing…"],
+  "s-copy":["Copie du programme","Copying the program"],
+  "s-links":["Raccourcis et entrée dans « Applications installées »","Shortcuts and entry in “Installed apps”"],
+  "s-gpu":["Module GPU (PyTorch avec CUDA)","GPU module (PyTorch with CUDA)"],
+  "s-check":["Vérification de la carte graphique","Checking the graphics card"],
+  "dl":["{a} / {b} Go téléchargés","{a} / {b} GB downloaded"],
+  "left":[", encore {m} min",", {m} min left"],
+  "unpack":["Décompression…","Unpacking…"],
+  "already":["Déjà installé.","Already installed."],
+  "skipped":["Ignoré : vous pourrez l'installer plus tard dans les Réglages de Meta HAN.","Skipped: you can install it later from Meta HAN's Settings."],
+  "gpuerr":["Impossible : {e}. Vous pourrez réessayer dans les Réglages de Meta HAN.","Failed: {e}. You can try again from Meta HAN's Settings."],
+  "checkok":["{n} prête.","{n} ready."],
+  "checkbad":["La carte n'est pas utilisable ({e}) : les simulations restent sur le processeur. Mettez à jour le pilote NVIDIA.","The card cannot be used ({e}): simulations stay on the processor. Update the NVIDIA driver."],
+  "busy":["Meta HAN est ouvert : fermez-le, puis relancez l'installation.","Meta HAN is open: close it, then run the installer again."],
+  "failed":["L'installation a échoué : {e}","Installation failed: {e}"],
+  "skip":["Continuer sans GPU","Continue without GPU"],
+  "close":["Fermer","Close"],
+  "launch":["Lancer Meta HAN","Launch Meta HAN"],
+  "done":["Meta HAN est installé.","Meta HAN is installed."],
+  "done-gpu":["Les simulations tourneront sur {n}, en simple précision (modifiable dans les Réglages).","Simulations will run on {n}, in single precision (changeable in Settings)."],
+  "done-cpu":["Les simulations tourneront sur le processeur.","Simulations will run on the processor."],
+  "done-sub":["Il est dans le menu Démarrer. Pour le désinstaller : Paramètres, Applications, Applications installées, Meta HAN. Vos dessins et réglages (dossier .gpfgen) sont conservés.",
+              "It is in the Start menu. To uninstall: Settings, Apps, Installed apps, Meta HAN. Your drawings and settings (.gpfgen folder) are kept."],
+  "size":["Programme : {a} Mo","Program: {a} MB"],
+};
+let L="en", I=null, page=1, last={};
+const $=id=>document.getElementById(id);
+const t=(k,v={})=>(T[k]?T[k][L==="fr"?0:1]:k).replace(/\{(\w)\}/g,(_,x)=>v[x]??"");
+const num=(x,d=1)=>Number(x).toLocaleString(L==="fr"?"fr-FR":"en-GB",{minimumFractionDigits:d,maximumFractionDigits:d});
+const api=()=>window.pywebview.api;
+
+function paint(){
+  document.documentElement.lang=L;
+  for(const b of document.querySelectorAll(".lang button")) b.setAttribute("aria-pressed",b.dataset.l===L);
+  for(const e of document.querySelectorAll("[data-t]")) e.textContent=t(e.dataset.t);
+  if(!I) return;
+  if(I.update){ document.querySelector('[data-t=title]').textContent=t("title-up"); $("b-go").textContent=t("update"); }
+  const g=I.gpu, nv=g.nvidia;
+  $("gpu-sub").textContent=g.installed&&g.up_to_date?t("gpu-have"):t("gpu-sub",{d:num(g.download_gb),k:num(g.disk_gb,0)});
+  let card="", ok=!!nv&&g.driver_ok;
+  if(!nv) card=`<span class="bad">${t("nocard")}</span>`;
+  else{ card=t("card",{n:nv.name,m:num(nv.memory_gb,0),v:nv.driver});
+    if(!g.driver_ok) card+=`<br><span class="bad">${t("olddrv",{v:nv.driver,r:g.min_driver})}</span>`;
+    else if(!(g.installed&&g.up_to_date)&&I.free_gb<g.disk_gb+g.download_gb+0.5){ ok=false; card+=`<br><span class="bad">${t("nospace",{f:num(I.free_gb)})}</span>`; } }
+  $("gpu-card").innerHTML=card;
+  const r=$("c-gpu").querySelector("input"); r.disabled=!ok; $("c-gpu").classList.toggle("off",!ok); if(!ok&&r.checked) r.checked=false;
+  foot(); if(page===2) step(last);
+  if(page===3) done();
+}
+function foot(){
+  if(page!==1) return;
+  const c=document.querySelector("input[name=dev]:checked");
+  $("b-go").disabled=!c||!$("folder").value.trim();
+  $("foot").textContent=c?t("later"):t("choose");
+}
+for(const b of document.querySelectorAll(".lang button")) b.onclick=()=>{ L=b.dataset.l; paint(); if(window.pywebview) api().set_lang(L); };
+document.addEventListener("change",foot); $("folder").oninput=foot;
+$("browse").onclick=async()=>{ const p=await api().browse($("folder").value); if(p){ $("folder").value=p; foot(); } };
+
+$("b-go").onclick=async()=>{
+  const gpu=document.querySelector("input[name=dev]:checked").value==="gpu";
+  page=2; $("p1").classList.add("hide"); $("p2").classList.remove("hide"); $("b-go").classList.add("hide"); $("foot").textContent="";
+  if(!gpu){ $("s-gpu").classList.add("hide"); $("s-check").classList.add("hide"); }
+  await api().install({folder:$("folder").value.trim(), gpu, desktop:$("desktop").checked, lang:L});
+  for(;;){ await new Promise(r=>setTimeout(r,300)); last=await api().progress(); step(last); if(last.step==="done"||last.step==="failed") break; }
+  if(last.step==="done"){ page=3; $("p2").classList.add("hide"); $("p3").classList.remove("hide"); done(); }
+};
+function cls(id,c){ const li=$(id); li.classList.remove("run","ok","skip","err"); if(c) li.classList.add(c); }
+function step(s){
+  if(!s.steps) return;
+  const order=["copy","links","gpu","check"], cur=s.step;
+  for(const k of order){ const v=s.steps[k]; cls("s-"+k, v==="ok"?"ok":v==="skipped"?"skip":(v||"").startsWith("error")?"err":cur===k?"run":""); }
+  $("b-skip").classList.toggle("hide",cur!=="gpu");
+  const j=s.job||{};
+  if(cur==="gpu"){
+    if(j.state==="download"&&j.total){ const el=Date.now()/1000-j.t0, rate=(j.done-(j.start||0))/Math.max(el,1);
+      $("gpu-line").textContent=t("dl",{a:num(j.done/1e9),b:num(j.total/1e9)})+(el>5&&rate>0?t("left",{m:Math.max(1,Math.round((j.total-j.done)/rate/60))}):"");
+      $("gpu-prog").classList.remove("hide"); $("gpu-prog").firstChild.style.width=(100*j.done/j.total).toFixed(1)+"%"; }
+    else if(j.state==="unpack"){ $("gpu-line").textContent=t("unpack"); $("gpu-prog").firstChild.style.width="100%"; }
+    else if(I&&I.gpu.installed&&I.gpu.up_to_date) $("gpu-line").textContent=t("already");
+  }
+  const g=s.steps.gpu||"";
+  if(g==="skipped"){ $("gpu-line").textContent=t("skipped"); $("gpu-prog").classList.add("hide"); $("s-check").classList.add("hide"); }
+  if(g.startsWith("error:")){ $("gpu-line").textContent=t("gpuerr",{e:g.slice(6)}); $("gpu-prog").classList.add("hide"); $("s-check").classList.add("hide"); }
+  if(g==="ok") $("gpu-prog").classList.add("hide");
+  const c=s.steps.check||"";
+  if(c==="ok"&&s.gpu&&s.gpu.gpu) $("check-line").textContent=t("checkok",{n:s.gpu.gpu.name});
+  if(c.startsWith("error:")) $("check-line").textContent=t("checkbad",{e:c.slice(6)});
+  if(cur==="failed"){ $("err").textContent=s.error==="busy"?t("busy"):t("failed",{e:s.error}); $("b-close").classList.remove("hide"); $("b-skip").classList.add("hide"); }
+}
+$("b-skip").onclick=()=>{ $("b-skip").disabled=true; api().skip_gpu(); };
+function done(){
+  const g=last.gpu&&last.steps.check==="ok"?last.gpu.gpu:null;
+  $("done-gpu").textContent=g?t("done-gpu",{n:g.name}):t("done-cpu");
+  for(const id of ["b-skip","b-go"]) $(id).classList.add("hide");
+  $("b-close").classList.remove("hide"); $("b-launch").classList.remove("hide");
+}
+$("b-close").onclick=()=>api().close();
+$("b-launch").onclick=()=>api().launch();
+
+window.addEventListener("pywebviewready",async()=>{
+  I=await api().info(); L=I.lang; $("folder").value=I.folder;
+  $("foot").dataset.size=1; paint();
+});
+paint();
+</script>
+</body>
+</html>
